@@ -1,0 +1,59 @@
+DASHBOARD
+
+June wins overall. Filter to retail and April pulls ahead by $500. The sample sales data is fictional.
+
+Try this on a sanitized spreadsheet with Month, Channel and Revenue columns.
+
+“Check for missing or duplicate rows first. Group sales by month and channel. Build one local HTML bar chart with All and Retail filters. Update the chart and best month together. Check each result against the source totals.”
+
+Save the prompt for your next report.
+
+#AIWorkflow #DataVisualization #CSV #Dashboard
+
+DUPLICATES
+
+Three rows say $900. Only two share the same invoice number.
+
+Try this with a fictional invoice list like the one on screen.
+
+“Flag rows with the same vendor, invoice number and amount. Show matching entries side by side with original row numbers. Keep the source unchanged. Wait for me to check the original invoices before adjusting totals.”
+
+In our example, the repeated entry adds $900 to the spreadsheet total. A repeat in a spreadsheet doesn’t prove there were two payments.
+
+#SpreadsheetTips #DataCleaning #AIWorkflow #InvoiceTracking
+Speaker
+Ask a coding assistant to build a product breakdown. Paste this prompt.
+
+Draw a graphite speaker in Python and Pillow. Put the housing, lime light ring, magnet, driver and grille on separate transparent layers. Separate them along one 20° diagonal by −205, −112, −18, +86 and +205 pixels. Over six seconds, use (1−cos(2πt/6))/2 to ease each part out and back. Export 180 frames at 30 fps with FFmpeg. Check the first and last frames meet without a jump.
+
+This is a stylized illustration. Save it to try another object.
+
+#CreativeCoding #AIWorkflow #ProductAnimation
+
+Gears
+Can you spot the faster gear? Try this coding prompt.
+
+Use Python and Pillow to draw a 24-tooth gear and a 12-tooth gear. Use pitch radii of 240 and 120 pixels. Fix the centers 360 pixels apart. Start with a tooth facing a gap. Turn gear A clockwise 360° over three seconds and gear B counterclockwise 720°. Add contrasting dots and export a three-second looping animation at 30 fps with FFmpeg. Keep only one copy of the starting frame.
+
+Save this for a quick visual explanation of gear ratios.
+
+#CreativeCoding #GearRatio #PythonAnimation
+QUIZ
+
+Can you beat your own notes? Paste a short passage you want to study, then try this prompt.
+
+“Use only these notes. Create quiz.html with five multiple-choice questions, one at a time. Keep a running score. After every answer, show the exact sentence that proves it. Include all code in one offline HTML file.”
+
+Check the quotes against your originals before you study. Save this for your next revision session.
+
+#StudyTips #AIWorkflow #StudyTools #ActiveRecall
+
+CALENDAR
+
+One group message, three meetings. Try this with a sample message first.
+
+“List each event in chronological order with title, date, start time, duration and time zone. Ask about missing or ambiguous details and wait for confirmation. Then create one .ics file with a separate event for each entry. Show a preview.”
+
+Check local times and duplicates before importing. Save the prompt for your next busy week.
+
+#CalendarTips #AIWorkflow #Productivity #TimeManagement

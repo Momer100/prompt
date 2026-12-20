@@ -1,0 +1,14 @@
+id,format,topic,parent,status,file
+R001,original,AI video editor,,unpublished master,archive/PromptTheory-01.mp4
+R001A,recut,Edit,R001,reference only,archive/derivatives/Edit.mp4
+R001B,recut,Motion,R001,weak opening - reference only,archive/derivatives/Motion.mp4
+C001,carousel,Editing,R001,draft,archive/carousels/Edit
+C002,carousel,Sales dashboard,,draft,archive/carousels/Dashboard
+C003,carousel,Speaker animation,,draft,archive/carousels/Speaker
+C004,carousel,Motion,R001,draft,archive/carousels/Motion
+R002,original,Dashboard,C002,unpublished review,batch01/masters/Dashboard.mp4
+R003,original,Speaker,C003,unpublished review,batch01/masters/Speaker.mp4
+R004,original,Gears,,unpublished review,batch01/masters/Gears.mp4
+R005,original,Quiz,,unpublished review,batch01/masters/Quiz.mp4
+R006,original,Duplicates,,unpublished review,batch01/masters/Duplicates.mp4
+R007,original,Calendar,,unpublished review,batch01/masters/Calendar.mp4

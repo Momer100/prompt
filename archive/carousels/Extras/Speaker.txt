@@ -1,0 +1,21 @@
+INSTAGRAM CAPTION
+
+A product animation starts with the parts you normally can’t see. Here’s a 6-second concept loop built from separate layers.
+
+Save the four prompts for your next project.
+
+#ProductAnimation #CreativeCoding #MotionDesign #Python
+
+WORKFLOW
+
+Draw the shell
+Draw a compact cylindrical speaker on a dark background. Tilt its axis diagonally. Build the graphite shell from shaded ellipses and add a thin lime light ring. Leave space for the parts to move.
+
+Separate the parts
+Draw a magnet, a driver cone and a perforated grille on separate transparent layers. Align their centers along the shell axis. Give each part its own offset and draw the nearest part last.
+
+Ease the motion
+Over 6 seconds, move each layer along that same axis. Ease out to an exploded view, pause briefly, then ease back. Keep the camera fixed and leave a margin around every part.
+
+Close the loop
+Render 180 frames at 30 fps. Use FFmpeg to encode an H.264 MP4 in yuv420p. Play the loop twice and check for a jump between frame 179 and frame 0.

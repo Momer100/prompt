@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales by channel • Prompt Theory</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#beff36;--blue:#64bcff;--muted:#adbac8}
+body{margin:0;background:#090b0e;color:#f7faff;font-family:Arial,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{container-type:inline-size;width:min(94%,900px);padding:2rem 0}
+header,footer,nav,.top,.numbers,.chart,.peak{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:clamp(12px,2cqw,17px);color:var(--muted);gap:1em;flex-wrap:wrap}
+header{margin-bottom:1.25rem}header strong{color:#fff}b{color:var(--lime)}footer{margin-top:1.2rem}
+section{background:#11161c;border:1.5px solid #35414b;border-radius:4cqw;padding:2.5cqw 5cqw}
+h1{font-size:3.9cqw;display:flex;align-items:center;gap:1.5cqw}
+i{width:4cqw;height:4cqw;background:linear-gradient(#beff36 30%,transparent 30%),#748594;mask:repeating-linear-gradient(to right,black 0 26%,transparent 26% 33%) intersect,repeating-linear-gradient(black 0 26%,transparent 26% 33%)}
+.top{padding-bottom:2cqw;border-bottom:1px solid #343c46}
+nav{border-radius:50px;background:#212832;padding:.6cqw}
+button{font:700 3.3cqw Arial;border:none;background:transparent;color:#cadae8;border-radius:50px;width:17cqw;height:max(7cqw,36px);cursor:pointer}
+button:hover{color:white;background:#303947}
+button[aria-pressed=true]{background:var(--lime);color:#0e1711}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.numbers{margin:4cqw 0 5cqw;align-items:flex-start}
+small{font:bold 2.85cqw monospace;letter-spacing:.04em;display:block;margin-bottom:1.2cqw;color:var(--muted)}
+#total{font-size:9cqw;font-weight:700;letter-spacing:-.04em}
+.peak{font-size:4.4cqw;font-weight:bold;gap:3cqw;height:10cqw}
+#best{font-size:6cqw}
+.chart{background:repeating-linear-gradient(to top,#35414b 0 1px,transparent 1px 25%);height:25cqw;align-items:end;padding:0 1cqw;margin-bottom:7.5cqw}
+.bar{width:12.3%;border-radius:1cqw 1cqw 0 0;position:relative;transition:height .4s ease;background:linear-gradient(var(--blue),#2c4c6a);border-top:2px solid #acd9ff}
+.bar.topMonth{background:linear-gradient(var(--lime),#486423);border-color:#defd9a;color:var(--lime)}
+.bar span{position:absolute;left:50%;transform:translateX(-50%);font-size:3.15cqw;font-weight:700;bottom:calc(100% + 1.3cqw)}
+.bar span:last-child{bottom:auto;top:calc(100% + 2cqw);color:var(--muted)}
+.bar.topMonth span:last-child{color:var(--lime)}
+a{color:var(--lime);text-underline-offset:4px}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+<main>
+<header><strong>P<b>T</b> &nbsp; PROMPT THEORY</strong><span>Sample sales data &nbsp; / &nbsp; Jan – Jun</span></header>
+<section aria-label="Revenue dashboard">
+<div class="top">
+<h1><i></i>sales.csv</h1>
+<nav aria-label="Sales channel"><button>All</button><button>Online</button><button>Retail</button></nav></div>
+<div class="numbers" aria-live="polite">
+<div><small>REVENUE &nbsp;/&nbsp; USD</small><div id="total"></div></div>
+<div><small>BEST MONTH</small><div class="peak"><b id="best"></b><span id="value"></span></div></div>
+</div>
+<div class="chart" role="list" aria-label="Monthly revenue"></div>
+</section>
+<footer><span>Choose a channel to compare sales.</span><a id="csv" download="sales.csv">Download sample CSV</a></footer>
+</main>
+<script>
+const rows=[{"Month": "Jan", "Channel": "Online", "Revenue": "3200"}, {"Month": "Jan", "Channel": "Retail", "Revenue": "1800"}, {"Month": "Feb", "Channel": "Online", "Revenue": "5700"}, {"Month": "Feb", "Channel": "Retail", "Revenue": "2400"}, {"Month": "Mar", "Channel": "Online", "Revenue": "4100"}, {"Month": "Mar", "Channel": "Retail", "Revenue": "2900"}, {"Month": "Apr", "Channel": "Online", "Revenue": "6900"}, {"Month": "Apr", "Channel": "Retail", "Revenue": "4700"}, {"Month": "May", "Channel": "Online", "Revenue": "8100"}, {"Month": "May", "Channel": "Retail", "Revenue": "3600"}, {"Month": "Jun", "Channel": "Online", "Revenue": "9800"}, {"Month": "Jun", "Channel": "Retail", "Revenue": "4200"}];
+const months=[...new Set(rows.map(r=>r.Month))];
+function monthly(channel){
+ return months.map(month=>rows.filter(r=>r.Month===month && (channel==='All'||r.Channel===channel)).reduce((s,r)=>s+Number(r.Revenue),0));
+}
+const money=v=>'$'+v.toLocaleString('en-US');
+const select=q=>document.querySelector(q);
+const buttons=[...document.querySelectorAll('button')];
+const maximum=Math.max(...monthly('All'));
+const bars=months.map(month=>{
+ const bar=document.createElement('div');
+ bar.setAttribute('role','listitem');
+ bar.innerHTML='<span></span><span></span>';
+ bar.lastElementChild.textContent=month;
+ select('.chart').appendChild(bar);
+ return bar;
+});
+function render(channel){
+ const values=monthly(channel);
+ const high=Math.max(...values);
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===channel)));
+ select('#total').textContent=money(values.reduce((x,y)=>x+y,0));
+ select('#best').textContent=months[values.indexOf(high)];
+ select('#value').textContent=money(high);
+ bars.forEach((bar,i)=>{
+  bar.className=values[i]===high?'bar topMonth':'bar';
+  bar.style.height=100*values[i]/maximum+'%';
+  bar.firstElementChild.textContent='$'+values[i]/1000+'k';
+  bar.setAttribute('aria-label',months[i]+' '+money(values[i]));
+ });
+}
+buttons.forEach(b=>b.onclick=()=>render(b.textContent));
+select('#csv').href='data:text/csv;charset=utf-8,'+encodeURIComponent(['Month,Channel,Revenue',...rows.map(r=>[r.Month,r.Channel,r.Revenue].join(','))].join('\r\n')+'\r\n');
+render('All');
+</script>
+</html>

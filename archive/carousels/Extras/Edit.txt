@@ -1,0 +1,21 @@
+INSTAGRAM CAPTION
+
+Three clips, one voice track and a 15-second deadline. Here’s how to give a coding assistant a precise editing brief.
+
+Save the four prompts for your next project.
+
+#AIEditing #FFmpeg #VideoEditing #ReelsTips
+
+WORKFLOW
+
+Check the footage
+In my project folder, inspect 01.mp4, 02.mp4, 03.mp4 and voice.wav with ffprobe. Show durations and dimensions. Stop if any clip is shorter than 5 seconds.
+
+Choose the cuts
+Plan a 15-second sequence. Use the first 5 seconds of each clip in filename order. Show me a timeline with hard cuts at 5 and 10 seconds. Wait for approval.
+
+Make it vertical
+Use FFmpeg to scale and center-crop each segment to 1080 × 1920 at 30 fps. Join the segments without their audio. Preview the first frame of each crop.
+
+Add the voice
+Use voice.wav as the only audio. Pad short audio with silence. If it runs over 15 seconds, stop and ask for a shorter take. Export a new H.264 MP4 with AAC audio. Keep all originals.

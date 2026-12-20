@@ -1,0 +1,21 @@
+INSTAGRAM CAPTION
+
+A square becomes a spiral. A stack of circles turns into a tunnel. Try these prompts with a coding assistant that can run Python and FFmpeg.
+
+Save the four prompts for your next project.
+
+#MotionGraphics #GenerativeArt #CreativeCoding #AITools
+
+WORKFLOW
+
+Spin a square
+Write a Python animation with Pillow. Draw 56 nested lime square outlines. Make each square slightly smaller and rotate it 1.7 degrees more than the last. Turn the whole group slowly.
+
+Build a tunnel
+Create a second scene with 52 blue rings. Make each ring expand from the center, drift sideways and wrap back to the start. Draw distant rings thinner than near ones.
+
+Bend a circle
+For the third scene, sample 200 points on a circle. Vary the radius with a sine wave that repeats three times around the edge. Layer violet outlines with slightly shifted phases.
+
+Time the cuts
+Render each scene for 5 seconds at 30 fps on a vertical canvas. Join them in order with FFmpeg. Export a new 1080 × 1920 H.264 video and verify the duration is 15 seconds.

@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Theory • Planet quiz</title>
+<style>body{background:#090a0e;color:white;font:20px system-ui;max-width:540px;margin:9vh auto;padding:20px}b{color:#b0ff39}main{padding:28px;background:#161922;border-radius:23px;margin-top:32px}button{padding:16px;border:1px solid #393f4a;border-radius:12px;font:inherit;width:100%;margin:7px auto;text-align:left;background:#232731;color:white;cursor:pointer}button:enabled:hover,button.yes{background:#b0ff39;color:#090a0e}small{color:#71c9ff}#next{text-align:center}</style>
+<b>PT</b>  Prompt Theory
+<main><small id="status"></small><h2 id="question"></h2><section id="options"></section><p id="proof" aria-live="polite"></p><button id="next" hidden>Next question</button></main>
+<script>
+const data=[
+["Which planet has the shortest year?",["Venus","Mercury","Mars"],1,"Mercury has the shortest year."],
+["Which planet is hottest?",["Venus","Jupiter","Neptune"],0,"Venus is the hottest planet."],
+["How many moons does Mars have?",["Three","One","Two"],2,"Mars has two moons."],
+["Which planet is largest?",["Mercury","Jupiter","Venus"],1,"Jupiter is the largest planet."],
+["Which planet is farthest from the Sun?",["Neptune","Venus","Mars"],0,"Neptune is farthest from the Sun."]];
+let i=0,score=0;
+const el=x=>document.getElementById(x);
+function show(){
+ const [title,choices,answer,source]=data[i];
+ el('status').textContent='QUESTION '+(i+1)+' / 5   •   SCORE '+score;
+ el('question').textContent=title;el('proof').textContent='';el('next').hidden=true;
+ el('options').replaceChildren();
+ choices.forEach((v,k)=>{
+ const b=document.createElement('button');b.textContent='ABC'[k]+'   '+v;
+ b.onclick=()=>{
+ if(k===answer)score++;
+ [...el('options').children].forEach((node,index)=>{node.disabled=true;if(index===answer)node.className='yes'});
+ el('proof').textContent=(k===answer?'Correct. ':'Try again next time. ')+'Source '+(i+1)+' • '+source;
+ el('status').textContent='SCORE '+score+' / 5';el('next').hidden=false;
+ el('next').textContent=i===4?'Play again':'Next question';
+ };
+ el('options').appendChild(b)
+ })
+}
+el('next').onclick=()=>{if(++i===5){i=0;score=0}show()};show()
+</script></html>

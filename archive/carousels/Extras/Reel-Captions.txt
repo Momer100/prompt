@@ -1,0 +1,19 @@
+EDIT
+
+Three clips in. One 15-second Reel out. Save this prompt for a coding assistant that can run FFmpeg and ffprobe.
+
+“Check 01.mp4, 02.mp4 and 03.mp4 are each at least 5 seconds long and voice.wav is 15 seconds or less. Stop if any check fails. Join the first 5 seconds of each video in that order. Scale and center-crop to 1080 × 1920 at 30 fps. Replace the original sound with voice.wav and pad any silence to 15 seconds. Export a new H.264 MP4 with AAC audio. Keep the originals.”
+
+Review the proposed commands and check the crop before sharing.
+
+#AIEditing #VideoEditing #FFmpeg #AIWorkflow
+
+MOTION
+
+One small change per frame is enough to turn a square into a spiral. Try this with a coding assistant.
+
+“Use Python and Pillow to draw 56 nested squares on a dark canvas. Make each outline lime, slightly smaller and rotated 1.7 degrees further than the previous one. Rotate the whole pattern slowly. Use FFmpeg to render 5 seconds at 30 fps.”
+
+Try changing 1.7 to 3. Which version would you keep?
+
+#MotionGraphics #PythonArt #CreativeCoding #AIWorkflow

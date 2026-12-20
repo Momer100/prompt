@@ -1,0 +1,21 @@
+INSTAGRAM CAPTION
+
+Which month actually won? In our sample, June leads overall but April wins in retail. Try this workflow on a copy of your sales data.
+
+Save the four prompts for your next project.
+
+#DataVisualization #AIWorkflow #Dashboard #CSV
+
+WORKFLOW
+
+Check the rows
+Read sales.csv. Expect Month, Channel and Revenue in USD. Check for blanks, duplicate month-channel pairs and nonnumeric amounts. Flag issues before you calculate totals.
+
+Find the winner
+Group sales by month. Sum revenue across channels. List January through June in order and identify the best month. Repeat for Online and Retail separately.
+
+Build the chart
+Create a standalone HTML dashboard with the data embedded. Show six monthly bars, total revenue and the best month. Label each bar in dollars. Use a dark background and lime highlights.
+
+Test every filter
+Add All, Online and Retail buttons. On each click, update every number and the chart. Compare each view against the grouped totals. Report any mismatch.
